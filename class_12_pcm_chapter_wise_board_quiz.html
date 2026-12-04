@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 12 PCM Chapter-Wise Board Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      background-image:
+        radial-gradient(at 12% 8%, rgba(14, 165, 233, 0.16) 0px, transparent 48%),
+        radial-gradient(at 88% 12%, rgba(99, 102, 241, 0.14) 0px, transparent 46%),
+        radial-gradient(at 50% 92%, rgba(16, 185, 129, 0.11) 0px, transparent 55%);
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.64);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 14px 38px -10px rgba(0, 0, 0, 0.6);
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-card:hover {
+      background: rgba(30, 41, 59, 0.72);
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -8px rgba(14, 165, 233, 0.18);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(59, 130, 246, 0.24));
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(14, 165, 233, 0.25);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070b14; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#070b14]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-2 w-2 rounded-full bg-sky-400 animate-pulse"></span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-sky-400">Class 12 PCM • NCERT &amp; Board Practice</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-0.5">
+            Class 12 PCM Chapter-Wise Board Quiz
+          </h1>
+        </div>
+
+        <!-- Quick Stats Pill -->
+        <div class="flex items-center gap-2.5 self-start sm:self-auto">
+          <div class="glass-panel rounded-2xl px-3.5 py-2 flex items-center gap-3 text-xs">
+            <div>
+              <span class="text-slate-400">Chapters Attempted:</span>
+              <strong id="attempted-counter" class="font-mono text-emerald-400 ml-1">0 / 37</strong>
+            </div>
+            <span class="text-white/15">|</span>
+            <div>
+              <span class="text-slate-400">Total Questions:</span>
+              <strong class="font-mono text-sky-300 ml-1">185</strong>
+            </div>
+          </div>
+          <button onclick="openResetModal()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer" title="Clear saved quiz scores">
+            Reset Scores
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Subject Tabs & Search Control Bar -->
+    <section class="glass-panel rounded-3xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        
+        <!-- 3 Subject Tabs -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 w-full lg:w-auto bg-slate-950/70 p-1.5 rounded-2xl border border-white/10">
+          <button onclick="switchSubject('physics')" id="tab-physics" class="tab-active px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-transparent transition cursor-pointer flex items-center justify-center gap-2">
+            <span>Physics</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 font-mono">14 Ch</span>
+          </button>
+          <button onclick="switchSubject('chemistry')" id="tab-chemistry" class="px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white border border-transparent transition cursor-pointer flex items-center justify-center gap-2">
+            <span>Chemistry</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 font-mono">10 Ch</span>
+          </button>
+          <button onclick="switchSubject('mathematics')" id="tab-mathematics" class="px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white border border-transparent transition cursor-pointer flex items-center justify-center gap-2">
+            <span>Mathematics</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 font-mono">13 Ch</span>
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full lg:w-80">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input
+            type="text"
+            id="chapter-search"
+            oninput="handleSearch(this.value)"
+            placeholder="Search chapter name or number..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-slate-950/75 border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400 transition"
+          />
+          <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Active Subject Header Info -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/5 text-xs text-slate-400">
+        <div>
+          Showing <strong id="visible-count" class="text-white">14</strong> chapters in <strong id="active-subject-label" class="text-sky-300">Physics</strong>
+        </div>
+        <div>
+          Total Subject Weightage: <strong id="subject-total-marks" class="font-mono text-white">82 Marks</strong> • 5 Board-Level MCQs per Chapter
+        </div>
+      </div>
+    </section>
+
+    <!-- Unified Sequential Chapter Grid -->
+    <section id="chapters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pb-12">
+      <!-- Chapter cards rendered dynamically -->
+    </section>
+
+  </main>
+
+  <!-- Interactive Quiz Modal -->
+  <div id="quiz-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-2xl rounded-3xl border border-white/15 overflow-hidden shadow-2xl">
+      
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-slate-900/95 border-b border-white/10 flex items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-subject-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">Physics</span>
+            <span id="quiz-weight-badge" class="text-[11px] font-mono font-semibold text-slate-400">Weightage: 6M</span>
+          </div>
+          <h2 id="quiz-chapter-title" class="text-base sm:text-lg font-bold text-white mt-1">Ch 1: Electric Charges and Fields</h2>
+        </div>
+        <button onclick="closeQuizModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition cursor-pointer" aria-label="Close quiz">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="quiz-body" class="p-6 max-h-[75vh] overflow-y-auto space-y-5">
+        <!-- Injected dynamically -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div id="quiz-footer" class="px-6 py-4 bg-slate-900/95 border-t border-white/10 flex items-center justify-between gap-3">
+        <!-- Injected dynamically -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Reset Scores Confirmation Modal (Custom UI, no native confirm()) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 border border-white/15 space-y-4">
+      <h3 class="text-lg font-bold text-white">Reset All Best Quiz Scores?</h3>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        This will clear your saved best quiz scores across all 37 chapters in Physics, Chemistry, and Mathematics.
+      </p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-slate-300 cursor-pointer">Cancel</button>
+        <button onclick="confirmResetScores()" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-500 hover:bg-rose-400 text-white cursor-pointer">Reset Scores</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl glass-panel border border-sky-500/40 text-sm font-semibold text-sky-300 shadow-xl">
+    <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+    <span id="toast-msg">Updated!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE SEQUENTIAL CHAPTER CATALOG (37 CHAPTERS ACROSS PCM)
+    // =========================================================================
+    const SYLLABUS_CATALOG = {
+      physics: {
+        name: "Physics",
+        chapters: [
+          { id: "phy-1", num: 1, title: "Electric Charges and Fields", weightage: 6 },
+          { id: "phy-2", num: 2, title: "Electrostatic Potential and Capacitance", weightage: 7 },
+          { id: "phy-3", num: 3, title: "Current Electricity", weightage: 8 },
+          { id: "phy-4", num: 4, title: "Moving Charges and Magnetism", weightage: 7 },
+          { id: "phy-5", num: 5, title: "Magnetism and Matter", weightage: 4 },
+          { id: "phy-6", num: 6, title: "Electromagnetic Induction", weightage: 6 },
+          { id: "phy-7", num: 7, title: "Alternating Current", weightage: 6 },
+          { id: "phy-8", num: 8, title: "Electromagnetic Waves", weightage: 4 },
+          { id: "phy-9", num: 9, title: "Ray Optics and Optical Instruments", weightage: 8 },
+          { id: "phy-10", num: 10, title: "Wave Optics", weightage: 6 },
+          { id: "phy-11", num: 11, title: "Dual Nature of Radiation and Matter", weightage: 5 },
+          { id: "phy-12", num: 12, title: "Atoms", weightage: 4 },
+          { id: "phy-13", num: 13, title: "Nuclei", weightage: 4 },
+          { id: "phy-14", num: 14, title: "Semiconductor Electronics", weightage: 7 }
+        ]
+      },
+      chemistry: {
+        name: "Chemistry",
+        chapters: [
+          { id: "chem-1", num: 1, title: "Solutions", weightage: 7 },
+          { id: "chem-2", num: 2, title: "Electrochemistry", weightage: 9 },
+          { id: "chem-3", num: 3, title: "Chemical Kinetics", weightage: 9 },
+          { id: "chem-4", num: 4, title: "d and f Block Elements", weightage: 7 },
+          { id: "chem-5", num: 5, title: "Coordination Compounds", weightage: 8 },
+          { id: "chem-6", num: 6, title: "Haloalkanes and Haloarenes", weightage: 7 },
+          { id: "chem-7", num: 7, title: "Alcohols, Phenols and Ethers", weightage: 9 },
+          { id: "chem-8", num: 8, title: "Aldehydes, Ketones and Carboxylic Acids", weightage: 9 },
+          { id: "chem-9", num: 9, title: "Amines", weightage: 6 },
+          { id: "chem-10", num: 10, title: "Biomolecules", weightage: 4 }
+        ]
+      },
+      mathematics: {
+        name: "Mathematics",
+        chapters: [
+          { id: "math-1", num: 1, title: "Relations and Functions", weightage: 3 },
+          { id: "math-2", num: 2, title: "Inverse Trigonometric Functions", weightage: 4 },
+          { id: "math-3", num: 3, title: "Matrices", weightage: 7 },
+          { id: "math-4", num: 4, title: "Determinants", weightage: 7 },
+          { id: "math-5", num: 5, title: "Continuity and Differentiability", weightage: 9 },
+          { id: "math-6", num: 6, title: "Application of Derivatives", weightage: 7 },
+          { id: "math-7", num: 7, title: "Integrals", weightage: 12 },
+          { id: "math-8", num: 8, title: "Application of Integrals", weightage: 4 },
+          { id: "math-9", num: 9, title: "Differential Equations", weightage: 6 },
+          { id: "math-10", num: 10, title: "Vector Algebra", weightage: 5 },
+          { id: "math-11", num: 11, title: "Three Dimensional Geometry", weightage: 7 },
+          { id: "math-12", num: 12, title: "Linear Programming", weightage: 3 },
+          { id: "math-13", num: 13, title: "Probability", weightage: 7 }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. 185 BOARD-LEVEL MCQs (5 QUESTIONS PER CHAPTER FOR ALL 37 CHAPTERS)
+    // =========================================================================
+    const QUIZ_BANK = {
+      // ======================= PHYSICS (14 CHAPTERS) =======================
+      "phy-1": [
+        { q: "Two point charges +4q and -q are separated by distance r. Where should a third charge +q be placed on the line joining them so that it stays in equilibrium?", opts: ["At distance r from -q on the side opposite to +4q", "Midway between +4q and -q", "At distance r/2 from +4q", "At distance 2r from +4q"], ans: 0, exp: "Equilibrium occurs outside the segment closer to the smaller charge (-q): k(4q)q/(r+x)² = k(q)q/x² ⇒ r + x = 2x ⇒ x = r from -q." },
+        { q: "An electric dipole of dipole moment p is placed in a uniform electric field E. The maximum torque experienced by the dipole is:", opts: ["pE", "pE / 2", "2pE", "Zero"], ans: 0, exp: "Torque τ = pE sinθ. It reaches its maximum value when θ = 90°, giving τ_max = pE." },
+        { q: "A closed Gaussian sphere encloses an electric dipole of charges +q and -q. What is the net electric flux passing through the sphere?", opts: ["Zero", "q / ε₀", "2q / ε₀", "-q / ε₀"], ans: 0, exp: "By Gauss's Law, Φ = q_enclosed / ε₀. Since net charge of a dipole is (+q - q) = 0, net flux is zero." },
+        { q: "What is the SI unit of electric flux?", opts: ["N·m²·C⁻¹", "N·C⁻¹", "V·m⁻¹", "C·m⁻²"], ans: 0, exp: "Electric flux Φ = E·A, where E is in N/C and A is in m², giving N·m²·C⁻¹ (or V·m)." },
+        { q: "If the distance between two point charges is doubled and the magnitude of each charge is also doubled, the electrostatic force between them:", opts: ["Remains unchanged", "Becomes four times", "Becomes half", "Becomes double"], ans: 0, exp: "F' = k(2q₁)(2q₂) / (2r)² = 4kq₁q₂ / 4r² = F." }
+      ],
+      "phy-2": [
+        { q: "The work done in moving a test charge q₀ between any two points on an equipotential surface is:", opts: ["Zero", "q₀V", "Infinite", "Dependent on the path taken"], ans: 0, exp: "W = q₀(V_B - V_A). Since V_B = V_A everywhere on an equipotential surface, work done is zero." },
+        { q: "A parallel plate air capacitor has capacitance C. When a dielectric slab of dielectric constant K completely fills the space between the plates, the new capacitance is:", opts: ["KC", "C / K", "C + K", "C / K²"], ans: 0, exp: "Inserting a dielectric of constant K increases capacitance by a factor of K: C' = Kε₀A/d = KC." },
+        { q: "Three capacitors each of capacitance 3 µF are connected in series. Their equivalent capacitance is:", opts: ["1 µF", "9 µF", "3 µF", "1/3 µF"], ans: 0, exp: "1/C_eq = 1/3 + 1/3 + 1/3 = 1 ⇒ C_eq = 1 µF." },
+        { q: "The electrostatic potential inside a hollow charged spherical conductor of radius R is:", opts: ["Constant and equal to the potential on the surface", "Zero everywhere", "Inversely proportional to distance from center", "Directly proportional to distance from center"], ans: 0, exp: "Inside a conductor E = 0, so dV/dr = 0, meaning potential V is constant and equals (1/4πε₀)(Q/R)." },
+        { q: "The electrostatic energy stored in a capacitor of capacitance C charged to a potential difference V is:", opts: ["(1/2)CV²", "CV²", "(1/2)C²V", "Q² / C"], ans: 0, exp: "Energy stored U = (1/2)CV² = Q²/(2C) = (1/2)QV." }
+      ],
+      "phy-3": [
+        { q: "If a copper wire is stretched so that its length becomes double its original length, its electrical resistance becomes:", opts: ["4 times", "2 times", "Half", "One-fourth"], ans: 0, exp: "Volume stays constant (Al = A'l'). When l' = 2l, A' = A/2. Hence R' = ρ(2l)/(A/2) = 4R." },
+        { q: "Kirchhoff's Junction Rule (First Law) is a direct consequence of the conservation of:", opts: ["Electric Charge", "Energy", "Linear Momentum", "Mass"], ans: 0, exp: "At any junction ΣI = 0 because electric charge cannot accumulate at a point." },
+        { q: "With an increase in temperature, the resistivity of an intrinsic semiconductor:", opts: ["Decreases exponentially", "Increases linearly", "Remains constant", "First increases and then decreases"], ans: 0, exp: "Higher temperature breaks more covalent bonds, rapidly increasing carrier density n and lowering resistivity." },
+        { q: "The drift velocity v_d of free electrons in a conductor is related to relaxation time τ as:", opts: ["v_d = (eE / m)τ", "v_d = (mE / e)τ", "v_d = eE / (mτ)", "v_d = (e / mE)τ"], ans: 0, exp: "Magnitude of acceleration a = eE/m, so drift speed v_d = aτ = (eE/m)τ." },
+        { q: "In a balanced Wheatstone bridge, if the positions of the galvanometer and the cell are interchanged, the balance point:", opts: ["Remains unaffected", "Shifts to the left", "Shifts to the right", "Makes the bridge unbalanced"], ans: 0, exp: "The balance condition P/Q = R/S is symmetric with respect to the battery and galvanometer arms." }
+      ],
+      "phy-4": [
+        { q: "A charged particle enters perpendicular to a uniform magnetic field. Which physical quantity remains constant during its motion?", opts: ["Speed and Kinetic Energy", "Velocity vector", "Linear momentum vector", "Acceleration vector"], ans: 0, exp: "Magnetic force F = q(v × B) is always perpendicular to velocity, so no work is done and speed/KE stay constant." },
+        { q: "The magnetic field at the center of a circular coil of radius R, having N turns and carrying steady current I is:", opts: ["μ₀NI / (2R)", "μ₀NI / (2πR)", "μ₀I / (2R)", "μ₀NI / R"], ans: 0, exp: "By Biot-Savart Law, B_center = μ₀NI / (2R)." },
+        { q: "To convert a moving coil galvanometer into an ammeter of higher range, we connect:", opts: ["A low resistance (shunt) in parallel", "A high resistance in series", "A low resistance in series", "A high resistance in parallel"], ans: 0, exp: "A low shunt resistance S in parallel bypasses excess current and reduces net ammeter resistance." },
+        { q: "Two long parallel straight conductors carrying currents in the SAME direction:", opts: ["Attract each other", "Repel each other", "Neither attract nor repel", "Experience a torque only"], ans: 0, exp: "Parallel currents in the same direction attract each other with force per unit length F/L = μ₀I₁I₂/(2πd)." },
+        { q: "What is the SI unit of magnetic dipole moment?", opts: ["A·m²", "A·m", "N·m·T", "T·m²"], ans: 0, exp: "Magnetic dipole moment M = NIA, which has SI unit A·m² (or J·T⁻¹)." }
+      ],
+      "phy-5": [
+        { q: "Which category of magnetic materials has a small, negative magnetic susceptibility (χ < 0)?", opts: ["Diamagnetic", "Paramagnetic", "Ferromagnetic", "Ferrimagnetic"], ans: 0, exp: "Diamagnetic materials (such as Bismuth, Copper, Water) are weakly repelled by magnets and have -1 ≤ χ < 0." },
+        { q: "Above the Curie temperature, a ferromagnetic material transitions into a:", opts: ["Paramagnetic material", "Diamagnetic material", "Superconductor", "Permanent magnet"], ans: 0, exp: "Thermal agitation disrupts magnetic domain alignment above Curie temperature T_c, making it paramagnetic." },
+        { q: "Inside a bar magnet, the magnetic field lines:", opts: ["Run from South pole to North pole", "Run from North pole to South pole", "Do not exist", "Are perpendicular to the magnetic axis"], ans: 0, exp: "Magnetic field lines form closed loops: from North to South outside and from South to North inside." },
+        { q: "The relation between relative magnetic permeability (μ_r) and magnetic susceptibility (χ) is:", opts: ["μ_r = 1 + χ", "μ_r = 1 - χ", "χ = 1 + μ_r", "μ_r = χ - 1"], ans: 0, exp: "Since B = μ₀(H + M) = μ₀(1 + χ)H, relative permeability μ_r = 1 + χ." },
+        { q: "For a superconductor exhibiting perfect diamagnetism (Meissner effect), χ and μ_r are:", opts: ["χ = -1, μ_r = 0", "χ = 0, μ_r = 1", "χ = +1, μ_r = 2", "χ = ∞, μ_r = ∞"], ans: 0, exp: "A superconductor expels all magnetic flux (B = 0 inside), giving μ_r = 0 and χ = -1." }
+      ],
+      "phy-6": [
+        { q: "Lenz's Law is in accordance with the law of conservation of:", opts: ["Energy", "Charge", "Angular Momentum", "Mass"], ans: 0, exp: "Induced current opposes the change producing it; mechanical work done against this opposition converts into electrical energy." },
+        { q: "A straight conductor of length L moves with velocity v perpendicular to a uniform magnetic field B. The motional EMF induced across its ends is:", opts: ["BLv", "BLv / 2", "B²Lv", "BL / v"], ans: 0, exp: "When B, L, and v are mutually perpendicular, motional EMF e = BLv." },
+        { q: "The SI unit of self-inductance (Henry) is equivalent to:", opts: ["Wb·A⁻¹", "Wb·A", "V·s⁻¹·A", "J·A⁻²"], ans: 0, exp: "From Φ = LI, L = Φ/I, so 1 Henry = 1 Weber / Ampere (Wb·A⁻¹)." },
+        { q: "If the number of turns in an air-core solenoid is doubled without changing its length or cross-sectional area, its self-inductance becomes:", opts: ["4 times", "2 times", "Half", "Unchanged"], ans: 0, exp: "L = μ₀N²A / l. Since L ∝ N², doubling N increases L by 2² = 4 times." },
+        { q: "The mutual inductance M between a pair of coaxial coils depends on:", opts: ["Geometry, turns, medium, and relative orientation of the coils", "Current flowing in the primary coil", "Resistance of the secondary coil", "Frequency of the applied AC"], ans: 0, exp: "M = μ₀N₁N₂A/l depends purely on physical geometry, turns, core permeability, and orientation." }
+      ],
+      "phy-7": [
+        { q: "In a series LCR circuit at resonance, the phase difference between the applied AC voltage and circuit current is:", opts: ["0°", "90°", "45°", "180°"], ans: 0, exp: "At resonance X_L = X_C, so impedance Z = R (purely resistive) and phase angle φ = 0°." },
+        { q: "If the peak value of an alternating current is I₀, its root mean square (RMS) value is:", opts: ["I₀ / √2", "√2 I₀", "I₀ / 2", "2I₀ / π"], ans: 0, exp: "I_rms = I₀ / √2 ≈ 0.707 I₀." },
+        { q: "In a purely inductive AC circuit, the alternating current:", opts: ["Lags behind voltage by π / 2", "Leads voltage by π / 2", "Is in phase with voltage", "Lags behind voltage by π"], ans: 0, exp: "In a pure inductor, voltage leads current by 90° (or current lags voltage by π/2)." },
+        { q: "What is the average power dissipated over a complete cycle in a purely capacitive AC circuit?", opts: ["Zero", "V_rms I_rms", "(1/2) V₀ I₀", "V_rms² / X_C"], ans: 0, exp: "P_avg = V_rms I_rms cosφ. For a pure capacitor, φ = 90° and cos90° = 0, so average power is zero." },
+        { q: "An ideal step-up transformer increases:", opts: ["AC Voltage", "AC Power", "AC Frequency", "DC Voltage"], ans: 0, exp: "An ideal transformer steps up AC voltage while stepping down current, keeping power and frequency unchanged." }
+      ],
+      "phy-8": [
+        { q: "Electromagnetic waves are generated by:", opts: ["An accelerated electric charge", "A stationary electric charge", "A charge moving with constant velocity", "A stationary bar magnet"], ans: 0, exp: "According to Maxwell's equations, oscillating or accelerating electric charges radiate electromagnetic waves." },
+        { q: "If E and B represent the electric and magnetic field vectors of an EM wave, the direction of wave propagation is along:", opts: ["E × B", "B × E", "Parallel to E", "Parallel to B"], ans: 0, exp: "EM waves travel perpendicular to both E and B along the Poynting vector S = (1/μ₀)(E × B)." },
+        { q: "Which of the following electromagnetic waves has the shortest wavelength?", opts: ["Gamma rays", "X-rays", "Ultraviolet rays", "Microwaves"], ans: 0, exp: "Gamma rays possess the highest frequency (> 10¹⁹ Hz) and shortest wavelength (< 10⁻¹¹ m)." },
+        { q: "In vacuum, the ratio of the peak electric field E₀ to peak magnetic field B₀ equals:", opts: ["Speed of light (c)", "1 / c", "c²", "√c"], ans: 0, exp: "In free space, E₀ / B₀ = c = 1 / √(μ₀ε₀) ≈ 3 × 10⁸ m/s." },
+        { q: "Maxwell's displacement current I_d arises due to:", opts: ["Time-varying electric flux", "Flow of conduction electrons", "Steady magnetic field", "Flow of positive ions"], ans: 0, exp: "Displacement current is defined as I_d = ε₀ (dΦ_E / dt), produced by a changing electric flux." }
+      ],
+      "phy-9": [
+        { q: "When a light ray travels from glass (n = 1.5) to air (n = 1), total internal reflection occurs when the angle of incidence exceeds:", opts: ["sin⁻¹(2/3)", "sin⁻¹(3/2)", "45°", "30°"], ans: 0, exp: "sin i_c = n_rarer / n_denser = 1 / 1.5 = 2/3 ⇒ i_c = sin⁻¹(2/3) ≈ 41.8°." },
+        { q: "A convex lens of focal length 20 cm is placed in contact with a concave lens of focal length 40 cm. The net power of the combination is:", opts: ["+2.5 D", "-2.5 D", "+7.5 D", "-7.5 D"], ans: 0, exp: "P₁ = 100/20 = +5 D; P₂ = 100/(-40) = -2.5 D. Net Power P = P₁ + P₂ = +2.5 D." },
+        { q: "For a thin prism of refracting angle A and refractive index n, the angle of minimum deviation δ_m is:", opts: ["(n - 1)A", "(n + 1)A", "A / (n - 1)", "nA"], ans: 0, exp: "For a thin prism with small angle A, δ_m = (n - 1)A." },
+        { q: "In an astronomical telescope in normal adjustment (final image at infinity), the magnifying power is:", opts: ["f_o / f_e", "f_e / f_o", "f_o + f_e", "f_o × f_e"], ans: 0, exp: "Magnifying power m = f_o / f_e and length of telescope tube L = f_o + f_e." },
+        { q: "A biconvex glass lens (n = 1.5) is immersed in a liquid of refractive index 1.5. How will it behave?", opts: ["Like a plane glass sheet (zero power)", "Like a stronger converging lens", "Like a diverging lens", "Like a concave mirror"], ans: 0, exp: "By Lens Maker's Formula, 1/f = (n_lens/n_med - 1)(1/R₁ - 1/R₂). When n_lens = n_med, 1/f = 0 ⇒ f = ∞." }
+      ],
+      "phy-10": [
+        { q: "In Young's Double Slit Experiment (YDSE), if the slit separation is halved and distance to the screen is doubled, the fringe width becomes:", opts: ["4 times", "2 times", "Half", "One-fourth"], ans: 0, exp: "Fringe width β = λD/d. With D' = 2D and d' = d/2, β' = λ(2D)/(d/2) = 4β." },
+        { q: "When two coherent light waves of equal intensity I₀ interfere constructively, the resultant intensity at maxima is:", opts: ["4I₀", "2I₀", "I₀", "Zero"], ans: 0, exp: "I_max = (√I₁ + √I₂)² = (√I₀ + √I₀)² = 4I₀." },
+        { q: "The phenomenon of polarization establishes that light waves are:", opts: ["Transverse in nature", "Longitudinal in nature", "Stationary waves", "Matter waves"], ans: 0, exp: "Only transverse waves can be polarized; longitudinal waves cannot undergo polarization." },
+        { q: "According to Brewster's Law, when unpolarized light is incident at polarizing angle i_p on a medium of refractive index n:", opts: ["n = tan(i_p)", "n = sin(i_p)", "n = cos(i_p)", "n = cot(i_p)"], ans: 0, exp: "At Brewster's angle, reflected and refracted rays are mutually perpendicular, giving n = tan(i_p)." },
+        { q: "In single-slit diffraction of slit width 'a' using wavelength λ, the angular width of the central maximum is:", opts: ["2λ / a", "λ / a", "λ / (2a)", "2a / λ"], ans: 0, exp: "First minima lie at θ = ±λ/a, so total angular width of the central bright fringe is 2λ/a." }
+      ],
+      "phy-11": [
+        { q: "In photoelectric emission, the maximum kinetic energy of emitted photoelectrons depends on:", opts: ["Frequency of incident radiation", "Intensity of incident radiation", "Surface area of emitter plate", "Duration of illumination"], ans: 0, exp: "By Einstein's photoelectric equation, K_max = hν - φ₀, which depends linearly on frequency ν (for ν > ν₀)." },
+        { q: "If the kinetic energy of a moving particle is increased to 4 times its initial value, its de Broglie wavelength becomes:", opts: ["Half", "Double", "One-fourth", "4 times"], ans: 0, exp: "λ = h / √(2mK). Since λ ∝ 1/√K, increasing K by 4 reduces λ by √4 = 2 (half)." },
+        { q: "The slope of the straight-line graph between stopping potential (V₀) and frequency (ν) of incident light is:", opts: ["h / e", "h", "e / h", "h · e"], ans: 0, exp: "eV₀ = hν - φ₀ ⇒ V₀ = (h/e)ν - φ₀/e, so the slope is h/e." },
+        { q: "What is the de Broglie wavelength of an electron accelerated through a potential difference of 100 V?", opts: ["1.227 Å", "12.27 Å", "0.1227 Å", "122.7 Å"], ans: 0, exp: "λ = 12.27 / √V Å = 12.27 / √100 = 1.227 Å." },
+        { q: "Photoelectric emission from a metal surface occurs only when:", opts: ["Incident frequency ≥ Threshold frequency", "Incident wavelength > Threshold wavelength", "Intensity is extremely high regardless of frequency", "Work function exceeds photon energy"], ans: 0, exp: "Emission requires photon energy hν ≥ φ₀, meaning ν ≥ ν₀ (or λ ≤ λ₀)." }
+      ],
+      "phy-12": [
+        { q: "According to Bohr's atomic model, the radius of the n-th stationary orbit of a hydrogen atom is proportional to:", opts: ["n²", "n", "1 / n", "1 / n²"], ans: 0, exp: "r_n = (0.529 Å) n², so orbital radius scales directly as n²." },
+        { q: "The total energy of an electron in the ground state (n = 1) of a hydrogen atom is -13.6 eV. Its kinetic energy in this state is:", opts: ["+13.6 eV", "-13.6 eV", "+27.2 eV", "-27.2 eV"], ans: 0, exp: "In Bohr's orbit, KE = -E_total = +13.6 eV and PE = 2E_total = -27.2 eV." },
+        { q: "Which spectral series of the hydrogen atom lies in the visible region of the electromagnetic spectrum?", opts: ["Balmer series", "Lyman series", "Paschen series", "Brackett series"], ans: 0, exp: "Electron transitions ending at n = 2 (Balmer series) emit visible photons; Lyman (n = 1) lies in UV." },
+        { q: "In Rutherford's α-particle scattering experiment, at the distance of closest approach r₀, the entire initial kinetic energy converts into:", opts: ["Electrostatic potential energy", "Magnetic energy", "Nuclear binding energy", "Thermal energy"], ans: 0, exp: "At closest approach speed is momentarily zero, so K = (1/4πε₀)(2Ze² / r₀)." },
+        { q: "According to Bohr's second postulate, the angular momentum L of an orbiting electron is quantized as:", opts: ["nh / (2π)", "nh", "h / (2πn)", "n²h / (2π)"], ans: 0, exp: "Bohr's quantization condition states mvr = nh / (2π), where n = 1, 2, 3..." }
+      ],
+      "phy-13": [
+        { q: "The nuclear radius R is related to the mass number A of a nucleus by:", opts: ["R = R₀ A^(1/3)", "R = R₀ A", "R = R₀ A²", "R = R₀ A^(2/3)"], ans: 0, exp: "Nuclear volume is proportional to A, hence R = R₀ A^(1/3) where R₀ ≈ 1.2 fm." },
+        { q: "The density of nuclear matter is:", opts: ["Independent of mass number A", "Directly proportional to A", "Inversely proportional to A", "Proportional to A^(1/3)"], ans: 0, exp: "Since nuclear mass ∝ A and volume ∝ R³ ∝ A, nuclear density ρ ≈ 2.3 × 10¹⁷ kg/m³ is constant for all nuclei." },
+        { q: "1 atomic mass unit (1 u) is equivalent to an energy of approximately:", opts: ["931.5 MeV", "93.15 MeV", "9.315 MeV", "13.6 eV"], ans: 0, exp: "Using E = Δmc², 1 u = 1.66 × 10⁻²⁷ kg corresponds to 931.5 MeV." },
+        { q: "Strong nuclear forces between nucleons (p-p, n-n, p-n) are:", opts: ["Short-range, strongest, and charge-independent", "Long-range and repulsive", "Gravitational in origin", "Dependent on electric charge"], ans: 0, exp: "Nuclear forces act within ~2–3 fm and have equal strength between p-p, n-n, and p-n pairs." },
+        { q: "When two light nuclei fuse to form a heavier nucleus:", opts: ["Binding energy per nucleon increases", "Binding energy per nucleon decreases", "Total mass increases", "Energy is absorbed"], ans: 0, exp: "Fusion moves light nuclei toward higher binding energy per nucleon, releasing the mass defect as energy." }
+      ],
+      "phy-14": [
+        { q: "To obtain a p-type extrinsic semiconductor, pure Silicon (Si) is doped with:", opts: ["Trivalent impurity (e.g., Boron, Indium)", "Pentavalent impurity (e.g., Phosphorus, Arsenic)", "Tetravalent impurity (Germanium)", "Divalent impurity"], ans: 0, exp: "Trivalent (Group 13) acceptor atoms create holes as majority charge carriers." },
+        { q: "In an unbiased p-n junction, the diffusion current flows from:", opts: ["p-side to n-side", "n-side to p-side", "Both directions equally", "Nowhere (zero diffusion)"], ans: 0, exp: "Holes diffuse from p to n and electrons from n to p; both give conventional diffusion current from p to n." },
+        { q: "When a p-n junction diode is reverse biased, the width of the depletion layer:", opts: ["Increases", "Decreases", "Remains unchanged", "Becomes zero"], ans: 0, exp: "Reverse bias pulls majority carriers away from the junction, widening the depletion region." },
+        { q: "In a full-wave rectifier, if the input AC mains frequency is 50 Hz, the fundamental output ripple frequency is:", opts: ["100 Hz", "50 Hz", "25 Hz", "200 Hz"], ans: 0, exp: "Full-wave rectification rectifies both half cycles, doubling the ripple frequency to 2f = 100 Hz." },
+        { q: "The forbidden energy band gap (E_g) for an intrinsic Silicon semiconductor at room temperature is approximately:", opts: ["1.1 eV", "0.7 eV", "5.4 eV", "0.01 eV"], ans: 0, exp: "Silicon has E_g ≈ 1.1 eV (Germanium has ~0.7 eV, Diamond ~5.4 eV)." }
+      ],
+
+      // ======================= CHEMISTRY (10 CHAPTERS) =======================
+      "chem-1": [
+        { q: "Which of the following is a colligative property of dilute solutions?", opts: ["Osmotic pressure", "Refractive index", "Surface tension", "Viscosity"], ans: 0, exp: "Colligative properties depend only on the number of solute particles relative to solvent molecules." },
+        { q: "A minimum-boiling azeotrope formed by two miscible liquids exhibits:", opts: ["Large positive deviation from Raoult's Law", "Large negative deviation from Raoult's Law", "Ideal solution behavior", "Zero enthalpy of mixing"], ans: 0, exp: "Positive deviation produces higher vapor pressure and therefore a lower boiling point (e.g., 95% ethanol + 5% water)." },
+        { q: "What is the Van't Hoff factor (i) for complete dissociation of K₂SO₄ in dilute aqueous solution?", opts: ["3", "2", "4", "1"], ans: 0, exp: "K₂SO₄ → 2K⁺ + SO₄²⁻ dissociates into 3 ions per formula unit, so i = 3." },
+        { q: "According to Henry's Law, the solubility of a gas in a liquid at constant temperature is directly proportional to:", opts: ["Partial pressure of the gas above the liquid", "Molar mass of the gas", "Volume of the liquid", "Henry's constant K_H"], ans: 0, exp: "p = K_H · x, so mole fraction x (solubility) is directly proportional to partial pressure p." },
+        { q: "Molarity of a solution changes with temperature whereas molality does not because:", opts: ["Volume depends on temperature, mass does not", "Mass depends on temperature", "Moles change with temperature", "Density is independent of temperature"], ans: 0, exp: "Molarity uses solution volume (L) which expands/contracts with temperature; molality uses solvent mass (kg)." }
+      ],
+      "chem-2": [
+        { q: "According to Kohlrausch's Law, the limiting molar conductivity Λ°_m of CH₃COOH can be obtained from:", opts: ["Λ°(CH₃COONa) + Λ°(HCl) - Λ°(NaCl)", "Λ°(CH₃COONa) + Λ°(NaCl) - Λ°(HCl)", "Λ°(HCl) - Λ°(CH₃COONa)", "Λ°(NaOH) + Λ°(NaCl)"], ans: 0, exp: "Summing CH₃COO⁻ + Na⁺ + H⁺ + Cl⁻ and subtracting Na⁺ + Cl⁻ yields Λ°(CH₃COO⁻) + Λ°(H⁺)." },
+        { q: "How many Faradays of electricity are required to reduce 1 mole of MnO₄⁻ to Mn²⁺ in acidic medium?", opts: ["5 F", "3 F", "2 F", "7 F"], ans: 0, exp: "Mn changes oxidation state from +7 to +2, gaining 5 moles of electrons ⇒ 5 Faradays." },
+        { q: "On dilution, the molar conductivity (Λ_m) of electrolytes increases, whereas specific conductivity (κ):", opts: ["Decreases", "Increases", "Remains constant", "Becomes zero"], ans: 0, exp: "Conductivity κ is conductance per unit volume; dilution reduces ions per unit volume, so κ decreases." },
+        { q: "In a Galvanic cell, the salt bridge serves to:", opts: ["Maintain electrical neutrality and complete the internal circuit", "Generate electrons", "Increase cell potential above E°_cell", "Prevent oxidation at anode"], ans: 0, exp: "The salt bridge permits ion migration between half-cells to prevent charge accumulation." },
+        { q: "At equilibrium in an electrochemical cell, E_cell and ΔG are respectively:", opts: ["E_cell = 0 and ΔG = 0", "E_cell = E°_cell and ΔG < 0", "E_cell > 0 and ΔG = 0", "E_cell = 0 and ΔG > 0"], ans: 0, exp: "At equilibrium no net cell reaction occurs, so E_cell = 0 and ΔG = -nFE_cell = 0." }
+      ],
+      "chem-3": [
+        { q: "For a first-order chemical reaction, the half-life period (t₁/₂) is:", opts: ["Independent of initial concentration [R]₀", "Directly proportional to [R]₀", "Inversely proportional to [R]₀", "Proportional to [R]₀²"], ans: 0, exp: "For first-order kinetics, t₁/₂ = 0.693 / k, which is independent of initial reactant concentration." },
+        { q: "What is the unit of rate constant (k) for a zero-order reaction?", opts: ["mol·L⁻¹·s⁻¹", "s⁻¹", "L·mol⁻¹·s⁻¹", "L²·mol⁻²·s⁻¹"], ans: 0, exp: "Rate = k[R]⁰ = k, so k has the same unit as reaction rate: mol·L⁻¹·s⁻¹." },
+        { q: "According to the Arrhenius equation k = A e^(-Ea/RT), the slope of a plot of ln k versus 1/T is:", opts: ["-E_a / R", "+E_a / R", "-E_a / (2.303R)", "ln A"], ans: 0, exp: "ln k = ln A - (E_a/R)(1/T), which is linear with slope -E_a / R." },
+        { q: "A catalyst accelerates a chemical reaction by:", opts: ["Lowering the activation energy (E_a)", "Increasing the enthalpy of reaction (ΔH)", "Shifting the equilibrium constant (K_c)", "Increasing kinetic energy of products"], ans: 0, exp: "A catalyst provides an alternative reaction pathway with a lower activation energy barrier." },
+        { q: "Acid-catalyzed hydrolysis of ethyl acetate in excess water is an example of:", opts: ["Pseudo first-order reaction", "Zero-order reaction", "Second-order reaction", "Third-order reaction"], ans: 0, exp: "Water is in large excess so its concentration stays practically constant, making the kinetics first-order." }
+      ],
+      "chem-4": [
+        { q: "Which of the following 3d-series transition metal ions is colorless in aqueous solution?", opts: ["Sc³⁺ and Zn²⁺", "Ti³⁺", "Cu²⁺", "Fe²⁺"], ans: 0, exp: "Sc³⁺ (3d⁰) and Zn²⁺ (3d¹⁰) have zero unpaired d-electrons, so no d-d electronic transitions occur." },
+        { q: "Lanthanoid contraction is primarily caused by:", opts: ["Poor shielding effect of 4f electrons", "High electronegativity of lanthanoids", "Strong shielding by 5d orbitals", "Increase in nuclear charge without new shells"], ans: 0, exp: "4f orbitals have diffused shapes and shield nuclear charge poorly, pulling outer electrons closer across the series." },
+        { q: "The highest oxidation state exhibited by Manganese (Z = 25) in its oxides and oxoanions is:", opts: ["+7", "+6", "+5", "+4"], ans: 0, exp: "Mn (3d⁵ 4s²) utilizes all 7 valence electrons in Mn₂O₇ and MnO₄⁻ (+7)." },
+        { q: "What is the spin-only magnetic moment of Fe²⁺ (Z = 26) in Bohr Magnetons (BM)?", opts: ["4.90 BM", "5.92 BM", "3.87 BM", "2.83 BM"], ans: 0, exp: "Fe²⁺ has 3d⁶ configuration with n = 4 unpaired electrons: μ = √(4(4+2)) = √24 ≈ 4.90 BM." },
+        { q: "In acidic medium, orange dichromate ion (Cr₂O₇²⁻) oxidizes Fe²⁺ to Fe³⁺ and itself reduces to:", opts: ["Green Cr³⁺", "Blue Cr²⁺", "Yellow CrO₄²⁻", "Colorless Cr⁶⁺"], ans: 0, exp: "Cr₂O₇²⁻ + 14H⁺ + 6Fe²⁺ → 2Cr³⁺ (green) + 6Fe³⁺ + 7H₂O." }
+      ],
+      "chem-5": [
+        { q: "What is the IUPAC name of [Co(NH₃)₅Cl]Cl₂?", opts: ["Pentaamminechloridocobalt(III) chloride", "Pentaamminechloridocobalt(II) chloride", "Chloridopentaamminecobalt(III) dichloride", "Pentaamminecobalt(III) trichloride"], ans: 0, exp: "Ligands alphabetically: ammine before chlorido; Co oxidation state is +3; counter-ion is chloride." },
+        { q: "According to Crystal Field Theory, the hybridization and magnetic behavior of [Ni(CN)₄]²⁻ are:", opts: ["dsp² and diamagnetic", "sp³ and paramagnetic", "sp³d² and paramagnetic", "d²sp³ and diamagnetic"], ans: 0, exp: "CN⁻ is a strong-field ligand that pairs the two unpaired 3d electrons of Ni²⁺ (3d⁸), giving square planar dsp²." },
+        { q: "Which of the following is an ambidentate ligand?", opts: ["SCN⁻ and NO₂⁻", "NH₃", "en (ethane-1,2-diamine)", "C₂O₄²⁻"], ans: 0, exp: "Ambidentate ligands can coordinate through two different donor atoms (e.g., NO₂⁻ via N or O; SCN⁻ via S or N)." },
+        { q: "The primary and secondary valencies of Platinum in [Pt(NH₃)₂Cl₂] according to Werner's theory are respectively:", opts: ["2 and 4", "4 and 2", "2 and 2", "4 and 4"], ans: 0, exp: "Oxidation state (primary valency) of Pt is +2; coordination number (secondary valency) is 4." },
+        { q: "Which coordination complex exhibits optical isomerism?", opts: ["cis-[Co(en)₂Cl₂]⁺", "trans-[Co(en)₂Cl₂]⁺", "[Pt(NH₃)₂Cl₂]", "[Ni(CO)₄]"], ans: 0, exp: "cis-[Co(en)₂Cl₂]⁺ lacks a plane of symmetry and forms non-superimposable mirror images (d and l isomers)." }
+      ],
+      "chem-6": [
+        { q: "The reactivity order of alkyl halides towards S_N1 reaction is:", opts: ["3° > 2° > 1° > CH₃X", "CH₃X > 1° > 2° > 3°", "1° > 2° > 3°", "2° > 3° > 1°"], ans: 0, exp: "S_N1 proceeds via a carbocation intermediate; 3° carbocations are most stable due to hyperconjugation and +I effect." },
+        { q: "Chlorobenzene is much less reactive towards nucleophilic substitution than chloroethane because:", opts: ["C–Cl bond acquires partial double-bond character due to resonance", "Benzene ring has high steric hindrance", "Chlorine is sp³ hybridized", "Phenyl carbocation is extremely stable"], ans: 0, exp: "Lone pairs on Cl delocalize into the benzene ring, strengthening the C–Cl bond (sp² carbon)." },
+        { q: "Heating bromoethane with alcoholic KOH yields predominantly:", opts: ["Ethene (β-elimination)", "Ethanol (substitution)", "Ethoxyethane", "Ethane"], ans: 0, exp: "Alcoholic KOH acts as a strong base (RO⁻) favoring dehydrohalogenation (E2 elimination) to form an alkene." },
+        { q: "In Finkelstein reaction, alkyl chlorides or bromides are converted into alkyl iodides using:", opts: ["NaI in dry acetone", "AgF in water", "KI in aqueous ethanol", "I₂ in presence of red P"], ans: 0, exp: "R–X + NaI (in dry acetone) → R–I + NaX↓ (NaCl/NaBr precipitates out, driving reaction forward)." },
+        { q: "An S_N2 reaction at an optically active chiral center always leads to:", opts: ["Complete inversion of configuration (Walden inversion)", "Racemization", "Complete retention of configuration", "Formation of an alkene"], ans: 0, exp: "Backside attack by the nucleophile in a single concerted step inverts stereochemistry." }
+      ],
+      "chem-7": [
+        { q: "Which reagent distinguishes between 1°, 2°, and 3° alcohols at room temperature?", opts: ["Lucas Reagent (conc. HCl + anhydrous ZnCl₂)", "Tollens' Reagent", "Fehling's Solution", "Hinsberg Reagent"], ans: 0, exp: "3° alcohols give immediate turbidity, 2° give turbidity in ~5 minutes, and 1° do not react at room temperature." },
+        { q: "Phenol is more acidic than ethanol because:", opts: ["Phenoxide ion is resonance-stabilized", "Ethoxide ion is resonance-stabilized", "Phenol has higher molecular mass", "O–H bond in ethanol is weaker"], ans: 0, exp: "Negative charge in phenoxide ion delocalizes over the aromatic ring, whereas +I effect of ethyl group destabilizes ethoxide." },
+        { q: "In Reimer-Tiemann reaction, treatment of phenol with CHCl₃ and aqueous NaOH introduces which group at the ortho position?", opts: ["–CHO (Salicylaldehyde)", "–COOH (Salicylic acid)", "–CH₂OH", "–NO₂"], ans: 0, exp: "Electrophile dichlorocarbene (:CCl₂) attacks ortho position, hydrolyzing to give salicylaldehyde." },
+        { q: "In Williamson's synthesis, to prepare tert-butyl methyl ether (CH₃)₃C–O–CH₃ cleanly, the reactants must be:", opts: ["Sodium tert-butoxide + Methyl bromide", "Sodium methoxide + tert-Butyl bromide", "tert-Butanol + Methanol + H₂SO₄", "Sodium tert-butoxide + Methanol"], ans: 0, exp: "A primary alkyl halide (CH₃Br) must be used so S_N2 occurs; 3° halide undergoes elimination with strong base." },
+        { q: "Distilling phenol with zinc dust yields:", opts: ["Benzene", "Cyclohexanol", "Benzoquinone", "Toluene"], ans: 0, exp: "C₆H₅OH + Zn (Δ) → C₆H₆ + ZnO." }
+      ],
+      "chem-8": [
+        { q: "Which of the following compounds undergoes Cannizzaro reaction when heated with concentrated NaOH?", opts: ["Benzaldehyde (C₆H₅CHO) and Formaldehyde (HCHO)", "Acetaldehyde (CH₃CHO)", "Acetone (CH₃COCH₃)", "Propanal (CH₃CH₂CHO)"], ans: 0, exp: "Aldehydes lacking an α-hydrogen undergo self-oxidation and reduction (disproportionation) in strong alkali." },
+        { q: "Which chemical test distinguishes between Pentan-2-one and Pentan-3-one?", opts: ["Iodoform test (I₂ + NaOH)", "Tollens' test", "2,4-DNP test", "Schiff's test"], ans: 0, exp: "Pentan-2-one has a CH₃–C=O group and gives a yellow precipitate of CHI₃; pentan-3-one does not." },
+        { q: "Clemmensen reduction converts a carbonyl group (>C=O) into a methylene group (>CH₂) using:", opts: ["Zn–Hg and conc. HCl", "NH₂NH₂ and KOH / ethylene glycol", "LiAlH₄ in dry ether", "NaBH₄ in ethanol"], ans: 0, exp: "Zn-amalgam in conc. HCl reduces aldehydes/ketones directly to alkanes (Wolff-Kishner uses hydrazine + KOH)." },
+        { q: "Among the following carboxylic acids, which is the strongest acid?", opts: ["Cl₃CCOOH", "Cl₂CHCOOH", "ClCH₂COOH", "CH₃COOH"], ans: 0, exp: "Three electron-withdrawing –Cl atoms exert maximum –I effect, stabilizing the carboxylate anion most strongly." },
+        { q: "Rosenmund reduction converts acyl chlorides (RCOCl) into aldehydes using:", opts: ["H₂ over Pd–BaSO₄", "SnCl₂ + HCl", "DIBAL-H", "CrO₂Cl₂"], ans: 0, exp: "BaSO₄ poisons the Pd catalyst to prevent further reduction of the aldehyde to a primary alcohol." }
+      ],
+      "chem-9": [
+        { q: "In aqueous solution, the correct decreasing order of basic strength among methyl-substituted amines is:", opts: ["(CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃", "(CH₃)₃N > (CH₃)₂NH > CH₃NH₂ > NH₃", "NH₃ > CH₃NH₂ > (CH₃)₂NH > (CH₃)₃N", "CH₃NH₂ > (CH₃)₂NH > (CH₃)₃N > NH₃"], ans: 0, exp: "Combined +I effect, solvation (hydrogen bonding), and steric factors make secondary amine (2°) strongest in water." },
+        { q: "Hinsberg's reagent (Benzenesulfonyl chloride, C₆H₅SO₂Cl) reacts with a secondary amine to form a sulfonamide that is:", opts: ["Insoluble in aqueous KOH", "Soluble in aqueous KOH", "Does not react at all", "Forms a foul-smelling isocyanide"], ans: 0, exp: "2° amine sulfonamide (C₆H₅SO₂NR₂) lacks an acidic N–H hydrogen, hence it is insoluble in alkali." },
+        { q: "Hoffmann bromamide degradation reaction converts an amide (RCONH₂) into a primary amine containing:", opts: ["One carbon atom less than the parent amide", "Same number of carbon atoms", "One carbon atom more", "Two carbon atoms less"], ans: 0, exp: "RCONH₂ + Br₂ + 4NaOH → RNH₂ + Na₂CO₃ + 2NaBr + 2H₂O (carbonyl carbon is lost as carbonate)." },
+        { q: "Which test is given ONLY by primary amines (both aliphatic and aromatic) to produce foul-smelling isocyanides?", opts: ["Carbylamine test (CHCl₃ + alc. KOH)", "Azo-dye test", "Lucas test", "Fehling's test"], ans: 0, exp: "R–NH₂ + CHCl₃ + 3KOH → R–NC + 3KCl + 3H₂O." },
+        { q: "Aniline does not undergo Friedel-Crafts alkylation or acylation because:", opts: ["Aniline forms a salt with Lewis acid AlCl₃, making –NH₂ strongly deactivating", "Aniline is insoluble in organic solvents", "Benzene ring is already saturated", "Aniline sublimes on heating"], ans: 0, exp: "AlCl₃ coordinates with lone pair on nitrogen (C₆H₅NH₂⁺AlCl₃⁻), strongly deactivating the ring." }
+      ],
+      "chem-10": [
+        { q: "Which of the following carbohydrates is a non-reducing sugar?", opts: ["Sucrose", "Maltose", "Lactose", "Glucose"], ans: 0, exp: "In sucrose, the glycosidic linkage joins C1 of α-glucose and C2 of β-fructose, leaving no free hemiacetal/hemiketal group." },
+        { q: "The α-helix and β-pleated sheet structures of proteins refer to their:", opts: ["Secondary structure", "Primary structure", "Tertiary structure", "Quaternary structure"], ans: 0, exp: "Secondary structure arises from regular hydrogen bonding along the polypeptide backbone." },
+        { q: "Which nitrogenous base is present in RNA but absent in DNA?", opts: ["Uracil", "Thymine", "Cytosine", "Guanine"], ans: 0, exp: "DNA contains A, G, C, T; RNA contains A, G, C, U (Uracil)." },
+        { q: "Deficiency of Vitamin C (Ascorbic acid) causes:", opts: ["Scurvy (bleeding gums)", "Rickets", "Night blindness", "Beri-beri"], ans: 0, exp: "Vitamin C is water-soluble and its deficiency leads to scurvy." },
+        { q: "Glucose reacts with bromine water (mild oxidizing agent) to form:", opts: ["Gluconic acid", "Saccharic acid", "n-Hexane", "Gluconolactone only"], ans: 0, exp: "Br₂ water selectively oxidizes the –CHO group of glucose to –COOH, yielding gluconic acid." }
+      ],
+
+      // ======================= MATHEMATICS (13 CHAPTERS) =======================
+      "math-1": [
+        { q: "Let A = {1, 2, 3}. How many equivalence relations containing (1, 2) can be defined on A?", opts: ["2", "1", "3", "6"], ans: 0, exp: "The two equivalence relations are: {(1,1),(2,2),(3,3),(1,2),(2,1)} and the universal relation A × A." },
+        { q: "If f: R → R is defined by f(x) = 3x - 5, then f⁻¹(x) is:", opts: ["(x + 5) / 3", "(x - 5) / 3", "3x + 5", "1 / (3x - 5)"], ans: 0, exp: "Let y = 3x - 5 ⇒ x = (y + 5)/3, so f⁻¹(x) = (x + 5)/3." },
+        { q: "A relation R on set A is called symmetric if:", opts: ["(a, b) ∈ R ⇒ (b, a) ∈ R", "(a, a) ∈ R for all a ∈ A", "(a, b) ∈ R and (b, c) ∈ R ⇒ (a, c) ∈ R", "(a, b) ∈ R ⇒ a = b"], ans: 0, exp: "By definition, symmetry requires that whenever a is related to b, b is also related to a." },
+        { q: "If set A has 3 elements and set B has 4 elements, the number of one-one (injective) functions from A to B is:", opts: ["24", "64", "81", "12"], ans: 0, exp: "Number of injective functions = ⁴P₃ = 4 × 3 × 2 = 24." },
+        { q: "The function f: N → N given by f(x) = 2x is:", opts: ["One-one but not onto", "Onto but not one-one", "Both one-one and onto", "Neither one-one nor onto"], ans: 0, exp: "2x₁ = 2x₂ ⇒ x₁ = x₂ (one-one), but odd natural numbers in codomain N have no pre-image (not onto)." }
+      ],
+      "math-2": [
+        { q: "What is the principal value of cos⁻¹(-1/2)?", opts: ["2π / 3", "-π / 3", "π / 3", "5π / 6"], ans: 0, exp: "Principal branch of cos⁻¹ is [0, π]. cos(2π/3) = -1/2, so answer is 2π/3." },
+        { q: "The value of sin⁻¹(sin(3π/5)) is:", opts: ["2π / 5", "3π / 5", "-2π / 5", "π / 5"], ans: 0, exp: "Since 3π/5 ∉ [-π/2, π/2], rewrite sin(3π/5) = sin(π - 2π/5) = sin(2π/5), giving 2π/5." },
+        { q: "The domain of the function f(x) = sin⁻¹(2x - 1) is:", opts: ["[0, 1]", "[-1, 1]", "[0, 2]", "[-1/2, 1/2]"], ans: 0, exp: "-1 ≤ 2x - 1 ≤ 1 ⇒ 0 ≤ 2x ≤ 2 ⇒ 0 ≤ x ≤ 1." },
+        { q: "For all x ∈ [-1, 1], tan(sin⁻¹ x + cos⁻¹ x) equals:", opts: ["Not defined (∞)", "0", "1", "-1"], ans: 0, exp: "sin⁻¹ x + cos⁻¹ x = π/2, and tan(π/2) is not defined." },
+        { q: "What is the value of tan⁻¹(√3) - sec⁻¹(-2)?", opts: ["-π / 3", "π / 3", "2π / 3", "0"], ans: 0, exp: "tan⁻¹(√3) = π/3 and sec⁻¹(-2) = π - π/3 = 2π/3. Difference = π/3 - 2π/3 = -π/3." }
+      ],
+      "math-3": [
+        { q: "If A is a square matrix such that A² = A, then (I + A)³ - 7A is equal to:", opts: ["I", "A", "I - A", "3A"], ans: 0, exp: "(I + A)³ - 7A = I + 3A + 3A² + A³ - 7A = I + 3A + 3A + A - 7A = I." },
+        { q: "If A is a skew-symmetric matrix of order 3, then all its principal diagonal elements are:", opts: ["Zero", "Equal to 1", "Equal to -1", "Any real numbers"], ans: 0, exp: "For skew-symmetric matrix a_ij = -a_ji ⇒ a_ii = -a_ii ⇒ 2a_ii = 0 ⇒ a_ii = 0." },
+        { q: "If matrix A has order 3 × 2 and matrix B has order 2 × 4, then the order of (AB)ᵀ is:", opts: ["4 × 3", "3 × 4", "2 × 2", "3 × 2"], ans: 0, exp: "AB has order 3 × 4, so its transpose (AB)ᵀ has order 4 × 3." },
+        { q: "If A and B are symmetric matrices of the same order, then AB - BA is a:", opts: ["Skew-symmetric matrix", "Symmetric matrix", "Zero matrix", "Identity matrix"], ans: 0, exp: "(AB - BA)ᵀ = BᵀAᵀ - AᵀBᵀ = BA - AB = -(AB - BA)." },
+        { q: "The number of all possible matrices of order 3 × 3 with each entry 0 or 1 is:", opts: ["512", "27", "81", "18"], ans: 0, exp: "Total entries = 9, each has 2 choices ⇒ 2⁹ = 512." }
+      ],
+      "math-4": [
+        { q: "If A is a square matrix of order 3 and |A| = 5, then the value of |adj A| is:", opts: ["25", "125", "5", "15"], ans: 0, exp: "|adj A| = |A|^(n-1) = 5^(3-1) = 5² = 25." },
+        { q: "If A is an invertible matrix of order 3 and |A| = 4, then |2A| equals:", opts: ["32", "8", "12", "16"], ans: 0, exp: "|kA| = k^n |A| = 2³ × 4 = 8 × 4 = 32." },
+        { q: "For what value of x is the matrix [[3-x, 2], [4, 1-x]] singular?", opts: ["5 and -1", "3 and 1", "4 and 2", "0 and 4"], ans: 0, exp: "Singular ⇒ |A| = 0 ⇒ (3-x)(1-x) - 8 = 0 ⇒ x² - 4x - 5 = 0 ⇒ (x-5)(x+1) = 0." },
+        { q: "If area of a triangle with vertices (-2, 0), (0, 4), and (0, k) is 4 square units, then k can be:", opts: ["0 or 8", "4 or -4", "2 or 6", "8 only"], ans: 0, exp: "(1/2)|-2(4 - k)| = 4 ⇒ |4 - k| = 4 ⇒ k = 0 or k = 8." },
+        { q: "If A is a non-singular square matrix, then det(A⁻¹) is equal to:", opts: ["1 / det(A)", "det(A)", "-det(A)", "(det(A))²"], ans: 0, exp: "Since A·A⁻¹ = I, det(A)·det(A⁻¹) = 1 ⇒ det(A⁻¹) = 1/det(A)." }
+      ],
+      "math-5": [
+        { q: "If y = log(cos e^x), then dy/dx is equal to:", opts: ["-e^x tan(e^x)", "e^x tan(e^x)", "-tan(e^x)", "-e^x cot(e^x)"], ans: 0, exp: "By chain rule: dy/dx = (1/cos e^x) · (-sin e^x) · e^x = -e^x tan(e^x)." },
+        { q: "The function f(x) = |x - 2| is:", opts: ["Continuous at x = 2 but not differentiable at x = 2", "Neither continuous nor differentiable at x = 2", "Both continuous and differentiable at x = 2", "Differentiable at x = 2 only"], ans: 0, exp: "Sharp corner at x = 2 gives LHD = -1 and RHD = +1, so not differentiable though continuous." },
+        { q: "If x = a t² and y = 2at, then d²y/dx² is:", opts: ["-1 / (2a t³)", "1 / t", "-1 / t²", "1 / (2at)"], ans: 0, exp: "dy/dx = (2a)/(2at) = 1/t. Differentiating wrt x: d²y/dx² = (-1/t²) · (dt/dx) = (-1/t²)(1/2at) = -1/(2at³)." },
+        { q: "If f(x) = { kx + 1 if x ≤ 5; 3x - 5 if x > 5 } is continuous at x = 5, the value of k is:", opts: ["9 / 5", "5 / 9", "2", "3"], ans: 0, exp: "LHL = RHL ⇒ 5k + 1 = 3(5) - 5 = 10 ⇒ 5k = 9 ⇒ k = 9/5." },
+        { q: "The derivative of sin⁻¹(2x / (1 + x²)) with respect to x for |x| < 1 is:", opts: ["2 / (1 + x²)", "1 / (1 + x²)", "-2 / (1 + x²)", "2x / (1 + x²)"], ans: 0, exp: "Put x = tanθ ⇒ sin⁻¹(sin 2θ) = 2θ = 2 tan⁻¹ x ⇒ derivative = 2/(1 + x²)." }
+      ],
+      "math-6": [
+        { q: "The interval in which the function f(x) = x² e^(-x) is strictly increasing is:", opts: ["(0, 2)", "(-∞, 0)", "(2, ∞)", "(-2, 0)"], ans: 0, exp: "f'(x) = e^(-x)(2x - x²) = x(2 - x)e^(-x) > 0 ⇒ x ∈ (0, 2)." },
+        { q: "The radius of a circle is increasing at the rate of 0.7 cm/s. What is the rate of increase of its circumference?", opts: ["1.4π cm/s", "0.7π cm/s", "2.8π cm/s", "4.9π cm/s"], ans: 0, exp: "C = 2πr ⇒ dC/dt = 2π(dr/dt) = 2π(0.7) = 1.4π cm/s." },
+        { q: "The maximum value of f(x) = sin x + cos x on [0, π/2] is:", opts: ["√2", "1", "2", "1 / √2"], ans: 0, exp: "f'(x) = cos x - sin x = 0 ⇒ x = π/4, where f(π/4) = 1/√2 + 1/√2 = √2." },
+        { q: "At a point of local maxima of a twice-differentiable function f(x):", opts: ["f'(c) = 0 and f''(c) < 0", "f'(c) = 0 and f''(c) > 0", "f'(c) > 0 and f''(c) = 0", "f'(c) < 0 and f''(c) < 0"], ans: 0, exp: "By Second Derivative Test, stationary point f'(c) = 0 with concave-down curvature f''(c) < 0 gives local maximum." },
+        { q: "Two positive numbers whose sum is 16 and whose sum of cubes is minimum are:", opts: ["8 and 8", "10 and 6", "12 and 4", "9 and 7"], ans: 0, exp: "S = x³ + (16 - x)³ ⇒ dS/dx = 3x² - 3(16 - x)² = 0 ⇒ x = 16 - x ⇒ x = 8." }
+      ],
+      "math-7": [
+        { q: "Evaluate ∫ e^x (sin x + cos x) dx:", opts: ["e^x sin x + C", "e^x cos x + C", "-e^x cos x + C", "e^x (sin x - cos x) + C"], ans: 0, exp: "Using ∫ e^x [f(x) + f'(x)] dx = e^x f(x) + C with f(x) = sin x and f'(x) = cos x." },
+        { q: "The value of the definite integral ∫_{-π/2}^{π/2} sin⁷ x dx is:", opts: ["0", "2", "1", "π"], ans: 0, exp: "f(x) = sin⁷ x is an odd function (f(-x) = -f(x)), so its integral over symmetric limits [-a, a] is 0." },
+        { q: "Evaluate ∫_0^{π/2} √(sin x) / (√(sin x) + √(cos x)) dx:", opts: ["π / 4", "π / 2", "0", "1"], ans: 0, exp: "Applying King's property ∫_0^a f(x)dx = ∫_0^a f(a-x)dx gives 2I = ∫_0^{π/2} 1 dx = π/2 ⇒ I = π/4." },
+        { q: "Evaluate ∫ dx / (x² + 16):", opts: ["(1/4) tan⁻¹(x/4) + C", "tan⁻¹(x/4) + C", "(1/8) log|(x-4)/(x+4)| + C", "log|x² + 16| + C"], ans: 0, exp: "Standard integral ∫ dx/(x² + a²) = (1/a) tan⁻¹(x/a) + C with a = 4." },
+        { q: "Evaluate ∫_0^2 |x - 1| dx:", opts: ["1", "2", "0", "1/2"], ans: 0, exp: "Split at x = 1: ∫_0^1 (1 - x)dx + ∫_1^2 (x - 1)dx = 1/2 + 1/2 = 1." }
+      ],
+      "math-8": [
+        { q: "The area enclosed by the circle x² + y² = a² is:", opts: ["π a²", "2π a²", "(1/2) π a²", "4π a²"], ans: 0, exp: "4 ∫_0^a √(a² - x²) dx = 4 [ (x/2)√(a²-x²) + (a²/2)sin⁻¹(x/a) ]_0^a = 4(a²/2)(π/2) = πa²." },
+        { q: "The area of the region bounded by the ellipse x²/16 + y²/9 = 1 is:", opts: ["12π sq. units", "7π sq. units", "24π sq. units", "144π sq. units"], ans: 0, exp: "Area of ellipse = πab = π(4)(3) = 12π sq. units." },
+        { q: "Find the area bounded by the parabola y² = 4x and its latus rectum x = 1:", opts: ["8 / 3 sq. units", "4 / 3 sq. units", "16 / 3 sq. units", "2 / 3 sq. units"], ans: 0, exp: "Area = 2 ∫_0^1 2√x dx = 4 [ (2/3)x^(3/2) ]_0^1 = 8/3." },
+        { q: "The area bounded by the curve y = sin x, the x-axis, and ordinates x = 0 to x = 2π is:", opts: ["4 sq. units", "0 sq. units", "2 sq. units", "2π sq. units"], ans: 0, exp: "Area is always positive: ∫_0^π sin x dx + |∫_π^{2π} sin x dx| = 2 + 2 = 4." },
+        { q: "The area bounded by the line y = x, x-axis, and lines x = -1 and x = 2 is:", opts: ["5 / 2 sq. units", "3 / 2 sq. units", "2 sq. units", "1 / 2 sq. units"], ans: 0, exp: "∫_{-1}^0 |x| dx + ∫_0^2 x dx = 1/2 + 2 = 5/2." }
+      ],
+      "math-9": [
+        { q: "What are the order and degree respectively of the differential equation (d²y/dx²)³ + (dy/dx)⁴ + sin(dy/dx) = 0?", opts: ["Order = 2, Degree = Not defined", "Order = 2, Degree = 3", "Order = 3, Degree = 2", "Order = 1, Degree = 4"], ans: 0, exp: "Highest derivative is d²y/dx² (order 2), but equation is not a polynomial in derivatives due to sin(dy/dx), so degree is not defined." },
+        { q: "The integrating factor (IF) of the linear differential equation dy/dx + y tan x = sec x is:", opts: ["sec x", "cos x", "log(sec x)", "tan x"], ans: 0, exp: "IF = e^(∫ tan x dx) = e^(log|sec x|) = sec x." },
+        { q: "The general solution of the differential equation dy/dx = e^(x + y) is:", opts: ["e^x + e^(-y) = C", "e^x + e^y = C", "e^(-x) + e^y = C", "e^(x - y) = C"], ans: 0, exp: "Separating variables: e^(-y) dy = e^x dx ⇒ -e^(-y) = e^x + C₁ ⇒ e^x + e^(-y) = C." },
+        { q: "The number of arbitrary constants in the general solution of a differential equation of fourth order is:", opts: ["4", "3", "2", "0"], ans: 0, exp: "General solution of an n-th order ODE contains n independent arbitrary constants; a particular solution has 0." },
+        { q: "A homogeneous differential equation of the form dy/dx = F(y/x) is solved by substituting:", opts: ["y = vx", "x = vy", "y = v + x", "xy = v"], ans: 0, exp: "Homogeneous differential equations reduce to variable-separable form via y = vx (dy/dx = v + x dv/dx)." }
+      ],
+      "math-10": [
+        { q: "If |a| = 3, |b| = 4, and |a + b| = 5, then |a - b| is equal to:", opts: ["5", "7", "1", "√7"], ans: 0, exp: "|a + b|² + |a - b|² = 2(|a|² + |b|²) ⇒ 25 + |a - b|² = 2(9 + 16) = 50 ⇒ |a - b| = 5." },
+        { q: "The projection of vector a = 2î + 3ĵ + 2k̂ on vector b = î + 2ĵ + k̂ is:", opts: ["10 / √6", "10 / √17", "6 / √10", "5 / √6"], ans: 0, exp: "Projection = (a · b) / |b| = (2 + 6 + 2) / √(1 + 4 + 1) = 10 / √6." },
+        { q: "If θ is the angle between two vectors a and b, then |a · b| = |a × b| when θ is:", opts: ["π / 4", "0", "π / 2", "π"], ans: 0, exp: "|a||b||cosθ| = |a||b|sinθ ⇒ tanθ = 1 ⇒ θ = π/4." },
+        { q: "The area of a parallelogram whose adjacent sides are represented by vectors a and b is:", opts: ["|a × b|", "(1/2) |a × b|", "a · b", "|a| |b|"], ans: 0, exp: "Area of parallelogram = |a × b| (while area of triangle is (1/2)|a × b|)." },
+        { q: "For unit vectors î, ĵ, k̂, the value of î · (ĵ × k̂) + ĵ · (î × k̂) + k̂ · (î × ĵ) is:", opts: ["1", "3", "0", "-1"], ans: 0, exp: "î·î + ĵ·(-ĵ) + k̂·k̂ = 1 - 1 + 1 = 1." }
+      ],
+      "math-11": [
+        { q: "If a line makes angles 90°, 135°, and 45° with the x, y, and z axes respectively, its direction cosines are:", opts: ["0, -1/√2, 1/√2", "0, 1/√2, 1/√2", "1, -1/√2, 1/√2", "0, -1/2, 1/2"], ans: 0, exp: "l = cos 90° = 0, m = cos 135° = -1/√2, n = cos 45° = 1/√2." },
+        { q: "The lines (x - 1)/2 = (y - 2)/3 = (z - 3)/k and (x - 4)/3 = (y - 1)/(-2) = z/2 are perpendicular if k equals:", opts: ["0", "3", "-3", "6"], ans: 0, exp: "Perpendicular condition a₁a₂ + b₁b₂ + c₁c₂ = 0 ⇒ 2(3) + 3(-2) + 2k = 0 ⇒ 2k = 0 ⇒ k = 0." },
+        { q: "The Cartesian equation of a line passing through (1, -2, 3) and parallel to vector 3î + 2ĵ - 2k̂ is:", opts: ["(x - 1)/3 = (y + 2)/2 = (z - 3)/(-2)", "(x + 1)/3 = (y - 2)/2 = (z + 3)/(-2)", "(x - 3)/1 = (y - 2)/(-2) = (z + 2)/3", "(x - 1)/3 = (y - 2)/2 = (z - 3)/2"], ans: 0, exp: "(x - x₁)/a = (y - y₁)/b = (z - z₁)/c gives (x - 1)/3 = (y + 2)/2 = (z - 3)/(-2)." },
+        { q: "The shortest distance between two skew lines r = a₁ + λb₁ and r = a₂ + μb₂ is given by:", opts: ["| (b₁ × b₂) · (a₂ - a₁) | / |b₁ × b₂|", "| (a₂ - a₁) × b₁ | / |b₁|", "| (b₁ · b₂) | / |a₂ - a₁|", "| (a₂ - a₁) · (b₁ + b₂) | / |b₁ + b₂|"], ans: 0, exp: "Standard vector formula for shortest distance between non-parallel skew lines." },
+        { q: "If l, m, n are direction cosines of a straight line, then l² + m² + n² is always equal to:", opts: ["1", "0", "3", "-1"], ans: 0, exp: "cos²α + cos²β + cos²γ = 1." }
+      ],
+      "math-12": [
+        { q: "The corner points of the feasible region of an LPP are (0, 0), (5, 0), (3, 4), and (0, 5). The maximum value of Z = 4x + 3y is:", opts: ["24", "20", "15", "25"], ans: 0, exp: "At (3, 4), Z = 4(3) + 3(4) = 12 + 12 = 24, which is greater than 0, 20, and 15." },
+        { q: "In a Linear Programming Problem (LPP), the optimal value of the objective function Z = ax + by (if it exists) occurs at:", opts: ["At least one corner point (vertex) of the feasible region", "Only the origin (0, 0)", "Only the centroid of the feasible region", "Outside the feasible region"], ans: 0, exp: "By the Fundamental Theorem of Linear Programming, optimal values occur at extreme/corner points." },
+        { q: "The region represented by x ≥ 0, y ≥ 0 lies in the:", opts: ["First quadrant", "Second quadrant", "Third quadrant", "Fourth quadrant"], ans: 0, exp: "Non-negativity constraints x ≥ 0, y ≥ 0 restrict solutions to the first quadrant." },
+        { q: "If the feasible region of an LPP is unbounded, then a maximum value of Z = ax + by:", opts: ["May or may not exist (must check open half-plane ax + by > M)", "Never exists", "Always exists at the largest corner point", "Is always infinity"], ans: 0, exp: "For unbounded regions, if the open half-plane ax + by > M has no points in common with the feasible region, M is the maximum." },
+        { q: "Which of the following is NOT a valid linear constraint in an LPP?", opts: ["x² + y ≤ 10", "2x + 3y ≤ 12", "x - y ≥ 4", "x ≥ 0"], ans: 0, exp: "Constraints in LPP must be linear inequalities; x² makes it non-linear." }
+      ],
+      "math-13": [
+        { q: "If P(A) = 0.4, P(B) = 0.8, and P(B | A) = 0.6, then P(A ∩ B) is:", opts: ["0.24", "0.48", "0.32", "0.12"], ans: 0, exp: "P(A ∩ B) = P(A) · P(B | A) = 0.4 × 0.6 = 0.24." },
+        { q: "If A and B are two independent events such that P(A) = 0.3 and P(B) = 0.4, then P(A ∪ B) is:", opts: ["0.58", "0.70", "0.12", "0.42"], ans: 0, exp: "P(A ∩ B) = 0.3 × 0.4 = 0.12 ⇒ P(A ∪ B) = 0.3 + 0.4 - 0.12 = 0.58." },
+        { q: "A die is thrown twice and the sum of numbers appearing is observed to be 6. What is the conditional probability that the number 4 has appeared at least once?", opts: ["2 / 5", "1 / 5", "2 / 36", "1 / 3"], ans: 0, exp: "Sum = 6 outcomes: {(1,5),(2,4),(3,3),(4,2),(5,1)} (5 cases). Favorable with 4: {(2,4),(4,2)} (2 cases) ⇒ 2/5." },
+        { q: "If A and B are independent events, then P(neither A nor B) = P(A' ∩ B') equals:", opts: ["(1 - P(A))(1 - P(B))", "1 - P(A) - P(B)", "P(A) · P(B)", "1 - P(A)P(B)"], ans: 0, exp: "If A and B are independent, A' and B' are also independent: P(A' ∩ B') = P(A')P(B') = (1 - P(A))(1 - P(B))." },
+        { q: "The sum of probabilities of all elementary outcomes in a probability distribution is always:", opts: ["1", "0", "0.5", "Depends on sample space"], ans: 0, exp: "Σ p_i = 1 for any valid discrete random variable probability distribution." }
+      ]
+    };
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & LOCAL STORAGE (BEST SCORES ONLY)
+    // =========================================================================
+    const SCORES_STORAGE_KEY = "pcm_chapter_quiz_best_scores_v1";
+    let bestScores = loadBestScores();
+    let activeSubject = "physics";
+    let searchQuery = "";
+
+    let currentQuiz = {
+      subjectKey: null,
+      chapterObj: null,
+      questions: [],
+      index: 0,
+      score: 0,
+      answered: false
+    };
+
+    function loadBestScores() {
+      try {
+        const raw = localStorage.getItem(SCORES_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveBestScores() {
+      try {
+        localStorage.setItem(SCORES_STORAGE_KEY, JSON.stringify(bestScores));
+      } catch (e) {
+        console.error("Could not persist scores:", e);
+      }
+    }
+
+    // =========================================================================
+    // 4. UI RENDERING & SEARCH/TAB CONTROLS
+    // =========================================================================
+    function updateAttemptedCounter() {
+      const attemptedCount = Object.keys(bestScores).length;
+      document.getElementById("attempted-counter").textContent = `${attemptedCount} / 37`;
+    }
+
+    function switchSubject(subjectKey) {
+      activeSubject = subjectKey;
+      ["physics", "chemistry", "mathematics"].forEach(key => {
+        const btn = document.getElementById(`tab-${key}`);
+        if (key === subjectKey) {
+          btn.classList.add("tab-active");
+          btn.classList.remove("text-slate-300");
+        } else {
+          btn.classList.remove("tab-active");
+          btn.classList.add("text-slate-300");
+        }
+      });
+      renderChapterCards();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById("clear-search-btn");
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+      renderChapterCards();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("chapter-search");
+      input.value = "";
+      handleSearch("");
+      input.focus();
+    }
+
+    function renderChapterCards() {
+      const subjectObj = SYLLABUS_CATALOG[activeSubject];
+      const totalMarks = subjectObj.chapters.reduce((sum, c) => sum + c.weightage, 0);
+
+      document.getElementById("active-subject-label").textContent = subjectObj.name;
+      document.getElementById("subject-total-marks").textContent = `${totalMarks} Marks`;
+
+      const filteredChapters = subjectObj.chapters.filter(chap => {
+        if (!searchQuery) return true;
+        const label = `ch ${chap.num} chapter ${chap.num} ${chap.title}`.toLowerCase();
+        return label.includes(searchQuery);
+      });
+
+      document.getElementById("visible-count").textContent = filteredChapters.length;
+
+      const grid = document.getElementById("chapters-grid");
+      grid.innerHTML = "";
+
+      if (filteredChapters.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full glass-panel rounded-3xl p-8 text-center space-y-2">
+            <p class="text-base font-bold text-white">No matching chapters found</p>
+            <p class="text-xs text-slate-400">Try searching by chapter number (e.g., "7") or keyword (e.g., "Optics").</p>
+          </div>
+        `;
+        return;
+      }
+
+      filteredChapters.forEach(chap => {
+        const savedBest = bestScores[chap.id];
+        const hasAttempted = typeof savedBest === "number";
+
+        let scoreBadgeHTML = `<span class="text-xs font-medium text-slate-400">Not Attempted</span>`;
+        if (hasAttempted) {
+          const colorClass = savedBest >= 4
+            ? "text-emerald-400 bg-emerald-500/15 border-emerald-500/30"
+            : savedBest >= 3
+              ? "text-sky-300 bg-sky-500/15 border-sky-500/30"
+              : "text-amber-300 bg-amber-500/15 border-amber-500/30";
+          scoreBadgeHTML = `<span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg border ${colorClass}">Best: ${savedBest}/5</span>`;
+        }
+
+        const card = document.createElement("article");
+        card.className = "glass-card rounded-2xl p-5 flex flex-col justify-between gap-4";
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-sky-400">Chapter ${chap.num}</span>
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-slate-900/90 text-slate-200 border border-white/10">
+                ${chap.weightage}M
+              </span>
+            </div>
+            <h2 class="text-base sm:text-lg font-bold text-white leading-snug">
+              ${chap.title}
+            </h2>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/5">
+            <div>${scoreBadgeHTML}</div>
+            <button onclick="startChapterQuiz('${activeSubject}', '${chap.id}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-400 hover:to-blue-400 text-slate-950 shadow-lg shadow-sky-500/20 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              Start Quiz
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 5. INTERACTIVE BOARD-LEVEL QUIZ ENGINE
+    // =========================================================================
+    function startChapterQuiz(subjectKey, chapterId) {
+      const subjectObj = SYLLABUS_CATALOG[subjectKey];
+      const chap = subjectObj.chapters.find(c => c.id === chapterId);
+      const bank = QUIZ_BANK[chapterId] || [];
+
+      if (!chap || bank.length === 0) return;
+
+      // Shuffle options for each question cleanly
+      const preparedQuestions = bank.map(item => {
+        const opts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        for (let i = opts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [opts[i], opts[j]] = [opts[j], opts[i]];
+        }
+        return { q: item.q, options: opts, exp: item.exp };
+      });
+
+      currentQuiz = {
+        subjectKey,
+        chapterObj: chap,
+        questions: preparedQuestions,
+        index: 0,
+        score: 0,
+        answered: false
+      };
+
+      document.getElementById("quiz-subject-badge").textContent = subjectObj.name;
+      document.getElementById("quiz-weight-badge").textContent = `Weightage: ${chap.weightage}M`;
+      document.getElementById("quiz-chapter-title").textContent = `Ch ${chap.num}: ${chap.title}`;
+
+      const modal = document.getElementById("quiz-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const qData = currentQuiz.questions[currentQuiz.index];
+      const total = currentQuiz.questions.length;
+
+      const body = document.getElementById("quiz-body");
+      body.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-400">
+          <span>Question ${currentQuiz.index + 1} of ${total}</span>
+          <span id="quiz-score-text" class="font-mono text-emerald-400">Score: ${currentQuiz.score} / ${total}</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300" style="width: ${((currentQuiz.index + 1) / total) * 100}%"></div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-900/75 border border-white/10">
+          <p class="text-sm sm:text-base font-semibold text-white leading-relaxed">${qData.q}</p>
+        </div>
+        <div id="quiz-options" class="space-y-2.5"></div>
+        <div id="quiz-explanation-box" class="hidden p-4 rounded-2xl bg-sky-950/55 border border-sky-500/30 text-xs sm:text-sm text-sky-100 leading-relaxed">
+          <div class="font-bold text-sky-300 mb-1 flex items-center gap-1.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Step-by-Step Solution:
+          </div>
+          <p>${qData.exp}</p>
+        </div>
+      `;
+
+      const optionsContainer = document.getElementById("quiz-options");
+      const letters = ["A", "B", "C", "D"];
+
+      qData.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "w-full text-left p-3.5 rounded-2xl bg-slate-800/60 hover:bg-slate-800 border border-white/10 text-sm text-slate-200 font-medium transition flex items-center gap-3 cursor-pointer";
+        btn.innerHTML = `
+          <span class="h-7 w-7 shrink-0 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center font-mono text-xs font-bold text-sky-300">${letters[idx]}</span>
+          <span>${opt.text}</span>
+        `;
+        btn.onclick = () => selectQuizOption(idx);
+        optionsContainer.appendChild(btn);
+      });
+
+      const footer = document.getElementById("quiz-footer");
+      footer.innerHTML = `
+        <span id="quiz-hint" class="text-xs text-slate-400">Choose an option to verify</span>
+        <button id="quiz-next-btn" onclick="nextQuizStep()" disabled class="px-5 py-2.5 rounded-xl text-sm font-bold bg-sky-500 hover:bg-sky-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 transition cursor-pointer">
+          ${currentQuiz.index === total - 1 ? "View Final Score" : "Next Question →"}
+        </button>
+      `;
+
+      currentQuiz.answered = false;
+    }
+
+    function selectQuizOption(selectedIdx) {
+      if (currentQuiz.answered) return;
+      currentQuiz.answered = true;
+
+      const qData = currentQuiz.questions[currentQuiz.index];
+      const optionButtons = document.getElementById("quiz-options").children;
+      const isCorrect = qData.options[selectedIdx].isCorrect;
+
+      if (isCorrect) {
+        currentQuiz.score++;
+        document.getElementById("quiz-score-text").textContent = `Score: ${currentQuiz.score} / ${currentQuiz.questions.length}`;
+      }
+
+      Array.from(optionButtons).forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove("cursor-pointer", "hover:bg-slate-800");
+        if (qData.options[idx].isCorrect) {
+          btn.className = "w-full text-left p-3.5 rounded-2xl bg-emerald-500/20 border border-emerald-400 text-sm text-emerald-100 font-semibold flex items-center gap-3";
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = "w-full text-left p-3.5 rounded-2xl bg-rose-500/20 border border-rose-400 text-sm text-rose-100 font-semibold flex items-center gap-3";
+        } else {
+          btn.className = "w-full text-left p-3.5 rounded-2xl bg-slate-900/40 border border-white/5 text-sm text-slate-500 flex items-center gap-3";
+        }
+      });
+
+      document.getElementById("quiz-explanation-box").classList.remove("hidden");
+      document.getElementById("quiz-hint").textContent = isCorrect ? "Correct answer!" : "Check the step-by-step solution above.";
+      document.getElementById("quiz-next-btn").disabled = false;
+    }
+
+    function nextQuizStep() {
+      if (currentQuiz.index < currentQuiz.questions.length - 1) {
+        currentQuiz.index++;
+        renderQuizQuestion();
+      } else {
+        finishChapterQuiz();
+      }
+    }
+
+    function finishChapterQuiz() {
+      const total = currentQuiz.questions.length;
+      const score = currentQuiz.score;
+      const chap = currentQuiz.chapterObj;
+
+      // Save Best Score in localStorage
+      const prevBest = bestScores[chap.id];
+      const isNewRecord = typeof prevBest !== "number" || score > prevBest;
+      if (isNewRecord) {
+        bestScores[chap.id] = score;
+        saveBestScores();
+        updateAttemptedCounter();
+        renderChapterCards();
+      }
+
+      const pct = Math.round((score / total) * 100);
+      let headline = "Keep Practicing!";
+      let subtitle = "Review NCERT formulas and solved examples for this chapter, then retry the quiz.";
+      let accent = "text-amber-400";
+
+      if (score >= 4) {
+        headline = "Board Exam Ready!";
+        subtitle = "Excellent command over key concepts and numericals for this chapter.";
+        accent = "text-emerald-400";
+      } else if (score === 3) {
+        headline = "Good Attempt!";
+        subtitle = "You have a solid grasp of the basics. Retry to push your best score to 5/5.";
+        accent = "text-sky-400";
+      }
+
+      const recordTag = isNewRecord
+        ? `<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">New Best Score Saved</span>`
+        : `<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/5 text-slate-300">Personal Best: ${bestScores[chap.id]}/5</span>`;
+
+      const body = document.getElementById("quiz-body");
+      body.innerHTML = `
+        <div class="text-center py-6 space-y-4">
+          <div class="inline-flex items-center justify-center h-20 w-20 rounded-full bg-slate-900 border-2 border-sky-400/50 font-mono text-2xl font-extrabold text-white shadow-lg">
+            ${score}/${total}
+          </div>
+          <div class="space-y-1.5">
+            <div>${recordTag}</div>
+            <div class="text-xs font-mono uppercase tracking-widest ${accent} font-bold pt-1">${pct}% Accuracy</div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white">${headline}</h3>
+            <p class="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">${subtitle}</p>
+          </div>
+        </div>
+      `;
+
+      const footer = document.getElementById("quiz-footer");
+      footer.innerHTML = `
+        <button onclick="startChapterQuiz('${currentQuiz.subjectKey}', '${chap.id}')" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition cursor-pointer">
+          Retry Quiz
+        </button>
+        <button onclick="closeQuizModal()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 transition cursor-pointer">
+          Back to Chapters
+        </button>
+      `;
+    }
+
+    function closeQuizModal() {
+      const modal = document.getElementById("quiz-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // =========================================================================
+    // 6. RESET MODAL & TOAST HELPERS
+    // =========================================================================
+    function openResetModal() {
+      const modal = document.getElementById("reset-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById("reset-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function confirmResetScores() {
+      bestScores = {};
+      saveBestScores();
+      updateAttemptedCounter();
+      renderChapterCards();
+      closeResetModal();
+      showToast("All saved quiz scores cleared.");
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 7. INITIALIZATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      updateAttemptedCounter();
+      renderChapterCards();
+    });
+  </script>
+</body>
+</html>
